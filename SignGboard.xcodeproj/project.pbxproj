@@ -1,0 +1,195 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		DFFFC1261ACC6DD0C11860D0 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 090DE0AFFE7D6EE6FE6A3256 /* AppDelegate.swift */; };
+		4C97D480B5214C7AAE3A2B69 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6619DC37CDE541F56C732103 /* SceneDelegate.swift */; };
+		D0AAA0796B1DB17C40141595 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0631FFAC8F260740405DF005 /* ViewController.swift */; };
+		B09B4C9E5F4B47293BBC5598 /* SignGboardShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E774CFD6C69AE33097B021 /* SignGboardShared.swift */; };
+		F80A10E5FEDE59C0E7FA78BE /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74E2C266DF5185EAAEC14984 /* KeyboardViewController.swift */; };
+		D67A49167DF135461460EA7D /* SignGboardShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7E774CFD6C69AE33097B021 /* SignGboardShared.swift */; };
+		0AB6DF36A181EE4C7311981E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EB0CB2F7A65336E64F92C2AB /* Assets.xcassets */; };
+		80B5FA771C988FB30F188B0C /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A519F4A7775F4EA758CD58F3 /* LaunchScreen.storyboard */; };
+		234BF5D5BB78E89D0ADB03DD /* Keyboard.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = AB4B475A80906508EB6A6388 /* Keyboard.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B9C486CBBD4C5E82DD1534B6 /* SignGboard.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SignGboard.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB4B475A80906508EB6A6388 /* Keyboard.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Keyboard.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		090DE0AFFE7D6EE6FE6A3256 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = text; path = AppDelegate.swift; sourceTree = "<group>"; };
+		6619DC37CDE541F56C732103 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = text; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		0631FFAC8F260740405DF005 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = text; path = ViewController.swift; sourceTree = "<group>"; };
+		E7E774CFD6C69AE33097B021 /* SignGboardShared.swift */ = {isa = PBXFileReference; lastKnownFileType = text; path = SignGboardShared.swift; sourceTree = "<group>"; };
+		74E2C266DF5185EAAEC14984 /* KeyboardViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = text; path = KeyboardViewController.swift; sourceTree = "<group>"; };
+		EB0CB2F7A65336E64F92C2AB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A519F4A7775F4EA758CD58F3 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		152D6391303DDA51AE4025F0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		25E07DA4A8716ABB8BB6ED96 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		224266B15CE22EB77000198F /* SignGboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SignGboard.entitlements; sourceTree = "<group>"; };
+		BB66E9F6F5766C93E1866CDB /* Keyboard.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Keyboard.entitlements; sourceTree = "<group>"; };
+		BA59F172125A1A92A9D910E1 /* Embed App Extensions */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (234BF5D5BB78E89D0ADB03DD /* Keyboard.appex in Embed App Extensions */,); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		885D3B69EA3BAD459F41048D /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		97FCA6D199D3D17FFA9EA99D /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		2B731CEFC6751AAE0EC69B98 /* SignGboard */ = {isa = PBXGroup; children = (
+				20F4BD606C0F6D1645AE4919,
+				5EC1521EDA373DC5B3559A10,
+				429461E971936A1CC87DA17D,
+				A8CBE22D73EBCC4E5F27B59C,
+			); sourceTree = "<group>"; };
+		20F4BD606C0F6D1645AE4919 /* SignGboard */ = {isa = PBXGroup; children = (
+				090DE0AFFE7D6EE6FE6A3256,
+				6619DC37CDE541F56C732103,
+				0631FFAC8F260740405DF005,
+				EB0CB2F7A65336E64F92C2AB,
+				A519F4A7775F4EA758CD58F3,
+				152D6391303DDA51AE4025F0,
+				224266B15CE22EB77000198F,
+			); path = SignGboard; sourceTree = "<group>"; };
+		5EC1521EDA373DC5B3559A10 /* Keyboard */ = {isa = PBXGroup; children = (
+				74E2C266DF5185EAAEC14984,
+				25E07DA4A8716ABB8BB6ED96,
+				BB66E9F6F5766C93E1866CDB,
+			); path = Keyboard; sourceTree = "<group>"; };
+		429461E971936A1CC87DA17D /* Shared */ = {isa = PBXGroup; children = (
+				E7E774CFD6C69AE33097B021,
+			); path = Shared; sourceTree = "<group>"; };
+		A8CBE22D73EBCC4E5F27B59C /* Products */ = {isa = PBXGroup; children = (
+				B9C486CBBD4C5E82DD1534B6,
+				AB4B475A80906508EB6A6388,
+			); sourceTree = "<group>"; };
+		99889D60A11D60E2AA54819D /* SignGboard */ = {isa = PBXNativeTarget; buildConfigurationList = 7E345CD130BDE71A07539FC5 /* Build configuration list for PBXNativeTarget "SignGboard" */; buildPhases = (9C0CDACBCB11B5A73C0A33C6 /* Sources */, 885D3B69EA3BAD459F41048D /* Frameworks */, F1E4C7A124641C6201468B9C /* Resources */, BA59F172125A1A92A9D910E1 /* Embed App Extensions */); buildRules = (); dependencies = (2254342BECCEAFBD04538E0A /* PBXTargetDependency */); name = SignGboard; productName = SignGboard; productReference = B9C486CBBD4C5E82DD1534B6 /* SignGboard.app */; productType = "com.apple.product-type.application"; };
+		61C4D91D6D4E3A8FACA61100 /* Keyboard */ = {isa = PBXNativeTarget; buildConfigurationList = EFCBF650747FC8CFB0B32657 /* Build configuration list for PBXNativeTarget "Keyboard" */; buildPhases = (C5FD4247F2DEB1B5478705AD /* Sources */, 97FCA6D199D3D17FFA9EA99D /* Frameworks */, D93682E5CAF2630EA2AAEA00 /* Resources */); buildRules = (); dependencies = (); name = Keyboard; productName = Keyboard; productReference = AB4B475A80906508EB6A6388 /* Keyboard.appex */; productType = "com.apple.product-type.app-extension"; };
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; TargetAttributes = {99889D60A11D60E2AA54819D = {CreatedOnToolsVersion = 16.0; }; 61C4D91D6D4E3A8FACA61100 = {CreatedOnToolsVersion = 16.0; }; }; }; buildConfigurationList = 01076EBF22530E406F54B419 /* Build configuration list for PBXProject "SignGboard" */; compatibilityVersion = "Xcode 14.0"; developmentRegion = vi; hasScannedForEncodings = 0; knownRegions = (en, vi, Base, ); mainGroup = 2B731CEFC6751AAE0EC69B98; productRefGroup = A8CBE22D73EBCC4E5F27B59C /* Products */; projectDirPath = ""; projectRoot = ""; targets = (99889D60A11D60E2AA54819D /* SignGboard */, 61C4D91D6D4E3A8FACA61100 /* Keyboard */); };
+		9C0CDACBCB11B5A73C0A33C6 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				DFFFC1261ACC6DD0C11860D0,
+				4C97D480B5214C7AAE3A2B69,
+				D0AAA0796B1DB17C40141595,
+				B09B4C9E5F4B47293BBC5598,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		C5FD4247F2DEB1B5478705AD /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+				F80A10E5FEDE59C0E7FA78BE,
+				D67A49167DF135461460EA7D,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		F1E4C7A124641C6201468B9C /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				0AB6DF36A181EE4C7311981E,
+				80B5FA771C988FB30F188B0C,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		D93682E5CAF2630EA2AAEA00 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+,
+			); runOnlyForDeploymentPostprocessing = 0; };
+		2254342BECCEAFBD04538E0A /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 61C4D91D6D4E3A8FACA61100 /* Keyboard */; targetProxy = 431387EB7262E1CFC79B125E /* PBXContainerItemProxy */; };
+		431387EB7262E1CFC79B125E /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */; proxyType = 1; remoteGlobalIDString = 61C4D91D6D4E3A8FACA61100; remoteInfo = Keyboard; };
+		6F0B85FC643AF9C218F627EA /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = gnu++20;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFS = vi;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				ENABLE_TESTABILITY = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			}; name = Debug; };
+		1B05A9D10F61E514E88AF240 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = gnu++20;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				ENABLE_NS_ASSERTIONS = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LOCALIZATION_PREFS = vi;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = -O;
+			}; name = Release; };
+		4CF9E94418EB14931A5453D9 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SignGboard/SignGboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = SignGboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.hoang.signgboard;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_IDENTITY = -;
+				DEVELOPMENT_TEAM = ;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			}; name = Debug; };
+		01C5DD840EB3D74B2FF3C172 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = SignGboard/SignGboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = SignGboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.hoang.signgboard;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_IDENTITY = -;
+				DEVELOPMENT_TEAM = ;
+			}; name = Release; };
+		ED2F022A22D9459FD4FE4A9F /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.hoang.signgboard.keyboard;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_IDENTITY = -;
+				DEVELOPMENT_TEAM = ;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			}; name = Debug; };
+		EECD0EF574FEC2EBAD579192 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Keyboard/Keyboard.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = Keyboard/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../../Frameworks");
+				PRODUCT_BUNDLE_IDENTIFIER = com.hoang.signgboard.keyboard;
+				PRODUCT_NAME = $(TARGET_NAME);
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_IDENTITY = -;
+				DEVELOPMENT_TEAM = ;
+			}; name = Release; };
+		01076EBF22530E406F54B419 /* Build configuration list for PBXProject "SignGboard" */ = {isa = XCConfigurationList; buildConfigurations = (
+				6F0B85FC643AF9C218F627EA /* Debug */,
+				1B05A9D10F61E514E88AF240 /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		7E345CD130BDE71A07539FC5 /* Build configuration list for PBXNativeTarget "SignGboard" */ = {isa = XCConfigurationList; buildConfigurations = (
+				4CF9E94418EB14931A5453D9 /* Debug */,
+				01C5DD840EB3D74B2FF3C172 /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		EFCBF650747FC8CFB0B32657 /* Build configuration list for PBXNativeTarget "Keyboard" */ = {isa = XCConfigurationList; buildConfigurations = (
+				ED2F022A22D9459FD4FE4A9F /* Debug */,
+				EECD0EF574FEC2EBAD579192 /* Release */,
+			); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
