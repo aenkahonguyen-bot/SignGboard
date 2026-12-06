@@ -1,0 +1,172 @@
+# Build SignGboard IPA (unsigned) — v2
+# Chay tren may Mac cua GitHub. Project: SignGboard.xcodeproj | Scheme: SignGboard
+# Bundle: com.hoang.signgboard | Keyboard: com.hoang.signgboard.keyboard
+# IPA build ra la UNSIGNED — ky lai bang ESign / SideStore / SignDev roi moi cai duoc.
+# v2: buoc kiem tra KHONG fail cung khi thieu Icon-1024.png hay file khong quan trong.
+# Neu thieu icon, workflow tu tao lai Icon-1024.png (tu icon khac co san, tu logo-signdev-2027.png,
+# hoac tu tao anh gradient xanh-trang) roi tiep tuc build. Chi fail khi thieu
+# project.pbxproj / scheme / file Swift nguon — nhung thu ma khong co thi khong the build.
+name: Build SignGboard IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Tim thu muc project (chong up sai cau truc)
+        id: findroot
+        run: |
+          set +e
+          # Nguoi dung co the up file o goc repo (dung) hoac up ca thu muc SignGboard/ vao repo (sai).
+          # Tim project.pbxproj o do sau toi da 3 cap, roi cd vao thu muc chua no.
+          FOUND=$(find . -maxdepth 4 -name "project.pbxproj" -path "*SignGboard.xcodeproj*" | head -n 1)
+          echo "Tim thay project.pbxproj: $FOUND"
+          if [ -n "$FOUND" ]; then
+            ROOT=$(dirname "$(dirname "$FOUND")")
+            ROOT=${ROOT#./}
+            [ -z "$ROOT" ] && ROOT="."
+            echo "PROJECT_ROOT=$ROOT" >> "$GITHUB_ENV"
+            echo "PROJECT_ROOT=$ROOT"
+          else
+            echo "PROJECT_ROOT=." >> "$GITHUB_ENV"
+            echo "KHONG tim thay project.pbxproj — buoc kiem tra sau se bao loi ro rang"
+          fi
+
+      - name: Kiem tra file — chi fail khi thieu file bat buoc, thieu icon thi tu tao lai
+        run: |
+          set +e
+          cd "${PROJECT_ROOT:-.}"
+          pwd; ls -R | head -n 200
+          xcodebuild -version || true
+          FAIL=0
+          # --- BAT BUOC: thieu la fail, co giai thich ro ---
+          for f in "SignGboard.xcodeproj/project.pbxproj" "SignGboard.xcodeproj/xcshareddata/xcschemes/SignGboard.xcscheme" "SignGboard/AppDelegate.swift" "SignGboard/SceneDelegate.swift" "SignGboard/ViewController.swift" "Keyboard/KeyboardViewController.swift" "Shared/SignGboardShared.swift"; do
+            if [ -f "$f" ]; then echo "OK: $f"; else echo "THIEU (bat buoc): $f"; FAIL=1; fi
+          done
+          grep -q "com.hoang.signgboard" SignGboard.xcodeproj/project.pbxproj || { echo "SAI bundle id trong project.pbxproj"; FAIL=1; }
+          # --- KHONG BAT BUOC: thieu chi canh bao, khong fail ---
+          for f in "SignGboard/Info.plist" "Keyboard/Info.plist" "SignGboard/SignGboard.entitlements" "Keyboard/Keyboard.entitlements" "SignGboard/LaunchScreen.storyboard"; do
+            if [ -f "$f" ]; then echo "OK: $f"; else echo "CANH BAO: thieu file khong bat buoc $f — van tiep tuc build"; fi
+          done
+          # --- ICON: thieu thi TU TAO LAI, khong fail (day la loi v1 gap) ---
+          ICON="SignGboard/Assets.xcassets/AppIcon.appiconset/Icon-1024.png"
+          if [ -f "$ICON" ]; then
+            echo "OK: $ICON"
+          else
+            echo "CANH BAO: thieu $ICON — dang tu tao lai, KHONG dung build"
+            mkdir -p "SignGboard/Assets.xcassets/AppIcon.appiconset"
+            MADE=0
+            # Cach 1: dung icon khac co san trong AppIcon.appiconset, resize bang sips
+            OTHER=$(ls SignGboard/Assets.xcassets/AppIcon.appiconset/Icon-*.png 2>/dev/null | head -n 1)
+            if [ -n "$OTHER" ]; then
+              echo "Dung $OTHER de tao Icon-1024.png"
+              sips -z 1024 1024 "$OTHER" --out "$ICON" && MADE=1
+            fi
+            # Cach 2: dung logo goc neu co trong repo
+            if [ "$MADE" = "0" ] && [ -f "logo-signdev-2027.png" ]; then
+              echo "Dung logo-signdev-2027.png de tao Icon-1024.png"
+              sips -z 1024 1024 "logo-signdev-2027.png" --out "$ICON" && MADE=1
+            fi
+            # Cach 3: tu tao anh PNG gradient xanh-trang 1024x1024 bang python (khong can thu vien ngoai)
+            if [ "$MADE" = "0" ]; then
+              echo "Tu tao anh gradient 1024x1024 bang python"
+              python3 - <<'PYEOF'
+          import struct, zlib
+          W=H=1024
+          def chunk(t, data):
+              c=struct.pack('>I', len(data))+t+data
+              return c+struct.pack('>I', zlib.crc32(t+data) & 0xffffffff)
+          raw=b''
+          for y in range(H):
+              t=y/(H-1)
+              r=int(214+(255-214)*t); g=int(235+(255-235)*t); b=255
+              raw+=b'\x00'+bytes([r,g,b])*W
+          png=b'\x89PNG\r\n\x1a\n'
+          png+=chunk(b'IHDR', struct.pack('>IIBBBBB', W, H, 8, 2, 0, 0, 0))
+          png+=chunk(b'IDAT', zlib.compress(raw))
+          png+=chunk(b'IEND', b'')
+          open('SignGboard/Assets.xcassets/AppIcon.appiconset/Icon-1024.png','wb').write(png)
+          print('Da tao Icon-1024.png gradient')
+          PYEOF
+              [ -f "$ICON" ] && MADE=1
+            fi
+            if [ "$MADE" = "1" ]; then echo "Da tao lai Icon-1024.png OK"; else echo "CANH BAO: khong tao duoc Icon-1024.png — van tiep tuc, Xcode co the dung icon mac dinh"; fi
+          fi
+          # Tao them cac size icon con thieu tu Icon-1024.png (neu co sips), khong fail neu khong tao duoc
+          if [ -f "$ICON" ]; then
+            for spec in "120:Icon-60@2x.png" "180:Icon-60@3x.png" "80:Icon-40@2x.png" "120:Icon-40@3x.png" "58:Icon-29@2x.png" "87:Icon-29@3x.png" "40:Icon-20@2x.png" "60:Icon-20@3x.png" "152:Icon-76@2x.png" "167:Icon-83.5@2x.png"; do
+              SZ="${spec%%:*}"; NAME="${spec##*:}"
+              P="SignGboard/Assets.xcassets/AppIcon.appiconset/$NAME"
+              if [ ! -f "$P" ]; then sips -z "$SZ" "$SZ" "$ICON" --out "$P" 2>/dev/null && echo "Da tao $NAME" || echo "CANH BAO: khong tao duoc $NAME — bo qua"; fi
+            done
+          fi
+          if [ "$FAIL" = "1" ]; then echo "THIEU FILE BAT BUOC — xem danh sach tren, up du file roi chay lai"; exit 1; fi
+          echo "Kiem tra file xong: du file bat buoc, da xu ly icon"
+
+      - name: Liet ke scheme (thu lai toi 3 lan)
+        run: |
+          cd "${PROJECT_ROOT:-.}"
+          for i in 1 2 3; do
+            echo "== Lan thu $i: xcodebuild -list =="
+            if xcodebuild -list -project SignGboard.xcodeproj; then
+              echo "xcodebuild -list OK o lan $i"; break
+            fi
+            echo "xcodebuild -list fail lan $i, doi 30s roi thu lai..."
+            sleep 30
+            if [ "$i" = "3" ]; then echo "xcodebuild -list van fail sau 3 lan"; exit 1; fi
+          done
+
+      - name: Build IPA (thu lai toi 3 lan)
+        run: |
+          cd "${PROJECT_ROOT:-.}"
+          set +e
+          for i in 1 2 3; do
+            echo "== Lan build $i =="
+            rm -rf build/DerivedData
+            xcodebuild -project SignGboard.xcodeproj -scheme SignGboard -destination 'generic/platform=iOS' -configuration Release -derivedDataPath build/DerivedData CODE_SIGNING_ALLOWED=NO CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO
+            RC=$?
+            echo "xcodebuild exit code: $RC (lan $i)"
+            if [ $RC -eq 0 ]; then echo "Build OK o lan $i"; break; fi
+            echo "Build fail lan $i, doi 60s roi thu lai..."
+            sleep 60
+            if [ "$i" = "3" ]; then echo "Build van fail sau 3 lan - xem log tren de sua"; exit 1; fi
+          done
+
+      - name: Dong goi IPA (thu lai neu khong tim thay .app)
+        run: |
+          cd "${PROJECT_ROOT:-.}"
+          set +e
+          APP_PATH=$(find build/DerivedData -type d -name "SignGboard.app" | head -n 1)
+          echo "APP_PATH=$APP_PATH"
+          if [ -z "$APP_PATH" ]; then
+            echo "KHONG TIM THAY SignGboard.app, liet ke DerivedData:"
+            find build/DerivedData -maxdepth 4 -type d | head -n 100
+            exit 1
+          fi
+          ls -lh "$APP_PATH"
+          test -d "$APP_PATH/PlugIns/Keyboard.appex" || echo "CANH BAO: khong thay Keyboard.appex trong PlugIns - kiem tra Embed App Extensions"
+          rm -rf Payload SignGboard-unsigned.ipa
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/
+          for i in 1 2 3; do
+            if zip -r SignGboard-unsigned.ipa Payload; then break; fi
+            echo "zip fail lan $i, thu lai..."; sleep 10
+          done
+          ls -lh SignGboard-unsigned.ipa
+          unzip -l SignGboard-unsigned.ipa | head -n 60
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: SignGboard-unsigned-ipa
+          path: ${{ env.PROJECT_ROOT }}/SignGboard-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
